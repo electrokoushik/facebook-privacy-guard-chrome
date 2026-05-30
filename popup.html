@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #1877f2 0%, #0d5cb6 100%);
+      padding: 16px;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    h1 {
+      font-size: 20px;
+      color: #1877f2;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    h1::before {
+      content: "🛡️";
+      font-size: 24px;
+    }
+    
+    .subtitle {
+      font-size: 12px;
+      color: #65676b;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e4e6eb;
+    }
+    
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    
+    .setting:last-child {
+      border-bottom: none;
+    }
+    
+    .setting-info {
+      flex: 1;
+    }
+    
+    .setting-label {
+      font-weight: 600;
+      color: #1b1f23;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    
+    .setting-desc {
+      font-size: 11px;
+      color: #65676b;
+    }
+    
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #1877f2;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+    
+    .status-badge {
+      background: #e7f3ff;
+      color: #1877f2;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .status-badge .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #31a24c;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.3; transform: scale(1.2); }
+    }
+    
+    .footer {
+      font-size: 10px;
+      color: #65676b;
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e4e6eb;
+    }
+    
+    .reset-btn {
+      background: #f0f2f5;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #65676b;
+      cursor: pointer;
+      margin-top: 12px;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    
+    .reset-btn:hover {
+      background: #e4e6eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Guard</h1>
+    <div class="subtitle">Protect your privacy on Facebook</div>
+    
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">👤 Profile Pictures</div>
+        <div class="setting-desc">Blur all profile photos</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="blurProfilePic" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">📝 Usernames & Names</div>
+        <div class="setting-desc">Blur names and usernames</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="blurUsername" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">🖼️ Images</div>
+        <div class="setting-desc">Blur post images</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="blurImages" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">🎬 Videos</div>
+        <div class="setting-desc">Blur video content</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="blurVideos" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="status-badge">
+      <span class="dot"></span>
+      <span>Privacy Guard Active</span>
+    </div>
+    
+    <button class="reset-btn" id="resetBtn">Reset to Default</button>
+    
+    <div class="footer">
+      Hover over blurred content to reveal
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

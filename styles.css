@@ -1,0 +1,64 @@
+/* Facebook Privacy Guard Styles */
+
+/* Profile Picture Blur */
+.fpg-blur-profile {
+  filter: blur(16px) !important;
+  transition: filter 0.2s ease !important;
+}
+
+.fpg-blur-profile-hover {
+  filter: blur(0px) !important;
+}
+
+img.fpg-blur-profile {
+  filter: blur(16px) !important;
+}
+
+img.fpg-blur-profile-hover {
+  filter: blur(0px) !important;
+}
+
+/* Username Blur */
+.fpg-blur-username {
+  filter: blur(5px) !important;
+  transition: filter 0.2s ease !important;
+  display: inline-block !important;
+}
+
+.fpg-blur-username-hover {
+  filter: blur(0px) !important;
+}
+
+/* Image Blur */
+.fpg-blur-image {
+  filter: blur(25px) !important;
+  transition: filter 0.2s ease !important;
+}
+
+.fpg-blur-image-hover {
+  filter: blur(0px) !important;
+}
+
+/* Video Blur - Improved */
+.fpg-blur-video {
+  filter: blur(20px) !important;
+  transition: filter 0.2s ease !important;
+}
+
+.fpg-blur-video-hover {
+  filter: blur(0px) !important;
+}
+
+/* Ensure video container doesn't clip the blur */
+video.fpg-blur-video {
+  filter: blur(20px) !important;
+}
+
+video.fpg-blur-video-hover {
+  filter: blur(0px) !important;
+}
+
+/* Hover cursor */
+[data-fpg-hover="true"] {
+  cursor: pointer !important;
+}
